@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null)
+  
 
   useEffect(() => {
     function onKey(event) {
