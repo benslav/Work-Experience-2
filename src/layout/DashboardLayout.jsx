@@ -27,8 +27,6 @@ export default function DashboardLayout() {
   const cache = useRef(new Map())
   // Small wrapper so pages don't have to know which account is selected.
   const api = useMemo(() => ({
-    // get: (path) => client.get(withAccount(path, account)),
-    // patch: (path, body) => client.patch(path, body),
     get: (path) => {
       const fullPath = withAccount(path, account)
       if (!cache.current.has(fullPath)) {
