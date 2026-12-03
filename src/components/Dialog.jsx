@@ -4,8 +4,6 @@ export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null)
 
   useEffect(() => {
-    const activeFocus = document.activeElement;
-
     function onKey(event) {
       if (event.key === 'Escape') onClose()
     }
@@ -15,22 +13,27 @@ export default function Dialog({ title, onClose, children, footer }) {
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
-      activeFocus.focus();
     }
   }, [onClose])
 
   useEffect(() => {
+    const activeFocus = document.activeElement;
+
     const first = panelRef.current && panelRef.current.querySelector('input, select, button')
     if (first) first.focus()
+
+    return () => {
+      activeFocus.focus();  
+    }
   }, [])
 
   return (
     <div className="dialog-backdrop" onMouseDown={(e) => {
-    if (e.target === e.currentTarget) {
-      e.preventDefault()   // stop the browser from moving focus to <body>
-      onClose()
-    }
-  }}>
+      if (e.target === e.currentTarget) {
+        e.preventDefault()   // stop the browser from moving focus to <body>
+        onClose()
+      }
+    }}>
       <div className="dialog" role="dialog" aria-modal="true" aria-label={title} ref={panelRef}>
         <div className="dialog__head">
           <h3 className="dialog__title">{title}</h3>
