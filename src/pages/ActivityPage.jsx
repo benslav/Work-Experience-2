@@ -88,39 +88,7 @@ export default function ActivityPage() {
         ))}
       </div>
 
-      <div className="filters">
-        <input
-          type="search"
-          className="input input--search"
-          placeholder="Search by person, customer or message"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search activity"
-        />
-        <div className="chips">
-          <button type="button" className={`chip ${type === 'all' ? 'is-active' : ''}`} onClick={() => setType('all')}>
-            All
-          </button>
-          {EVENT_TYPES.map((entry) => (
-            <button
-              type="button"
-              key={entry.type}
-              className={`chip ${type === entry.type ? 'is-active' : ''}`}
-              onClick={() => setType(entry.type)}
-            >
-              {entry.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="card">
-        {loading ? (
-          <TableSkeleton rows={12} columns={3} />
-        ) : (
-          <ActivityFeed events={filtered} compact={density === 'compact'} total={events.length} />
-        )}
-      </div>
+      <ActivityFeed events={events} compact={density === 'compact'} total={events.length} loading={loading} filtered={filtered} />
     </div>
   )
 }
