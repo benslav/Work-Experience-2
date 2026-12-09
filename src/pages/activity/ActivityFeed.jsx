@@ -1,15 +1,23 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import EventRow from './EventRow'
 import EmptyState from '../../components/EmptyState'
 import { TableSkeleton } from '../../components/Skeleton'
 import { EVENT_TYPES } from './eventTypes'
 
-function ActivityFeed({ events, compact, total, loading, filtered }) {
+const SEARCH_DELAY_MS = 250
+
+function ActivityFeed({ events, compact, total, loading }) {
   const [query, setQuery] = useState('')
+  const [appliedQuery, setAppliedQuery] = useState('')
   const [type, setType] = useState('all')
 
+  useEffect(() => {
+    const timer = setTimeout(() => setAppliedQuery(query), SEARCH_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [query])
+
   const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase()
+    const needle = appliedQuery.trim().toLowerCase()
     return events.filter((event) => {
       if (type !== 'all' && event.type !== type) return false
       if (!needle) return true
