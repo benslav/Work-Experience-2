@@ -27,7 +27,7 @@ function ActivityFeed({ events, compact, total, loading }) {
         event.target.toLowerCase().includes(needle)
       )
     })
-  }, [events, query, type])
+  }, [events, appliedQuery, type])
 
   return (
     <>
